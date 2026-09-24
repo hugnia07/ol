@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://cfaise4tvf5vf"]
+
+[ext_resource type="Texture2D" uid="uid://4ywkityqb4sp" path="res://ffodd-removebg-preview.png" id="1_gf172"]
+
+[sub_resource type="GDScript" id="GDScript_dl81w"]
+script/source = "extends Area2D
+
+@onready var game_manager = $GameManager
+
+# Called when the code enters the scene tree for the first time.
+func _ready():
+	pass #replace with function body
+	
+	
+func _on_body_entered(body):
+	if body.name == \"player\":
+		var tween = create_tween()
+		
+		tween.tween_property(self, \"position\", position  + Vector2(0, -20), 0.3)
+		tween. tween_property(self, \"modulate:a\", 0.0, 0.3)
+		game_manager.add_coin()
+		#remove the coin node
+		tween.tween_callback(self.queue_free)
+		
+"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5rgpn"]
+atlas = ExtResource("1_gf172")
+region = Rect2(0, 70, 65, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c0nl8"]
+atlas = ExtResource("1_gf172")
+region = Rect2(0, 210, 65, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1dtnr"]
+atlas = ExtResource("1_gf172")
+region = Rect2(130, 0, 65, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c33a7"]
+atlas = ExtResource("1_gf172")
+region = Rect2(130, 138, 65, 46)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_oqxq1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5rgpn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c0nl8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1dtnr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c33a7")
+}],
+"loop": true,
+"name": &"new_animation",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_l08u0"]
+radius = 22.022715
+
+[sub_resource type="Gradient" id="Gradient_nrb8d"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_u0hmu"]
+gradient = SubResource("Gradient_nrb8d")
+fill_from = Vector2(1, 0.68235296)
+fill_to = Vector2(0, 0.62352943)
+
+[node name="Area2D" type="Area2D" unique_id=784786773]
+script = SubResource("GDScript_dl81w")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=151680274]
+position = Vector2(-1, -2)
+scale = Vector2(1, 1.0428572)
+sprite_frames = SubResource("SpriteFrames_oqxq1")
+animation = &"new_animation"
+frame = 3
+frame_progress = 0.44330862
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=270937798]
+position = Vector2(-1, 0)
+shape = SubResource("CircleShape2D_l08u0")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1959227301]
+texture = SubResource("GradientTexture2D_u0hmu")
